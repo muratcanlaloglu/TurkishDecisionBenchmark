@@ -1,0 +1,242 @@
+{
+  "common.urgency": {
+    "type": "choice",
+    "instructions": "Bu talebin ne kadar sürede ele alınması gerektiğini belirle.",
+    "criteria": {
+      "low": "Zaman baskısı yok; günler veya haftalar içinde ele alınması yeterli.",
+      "medium": "Kısa sürede ele alınması tercih ediliyor fakat kaçırılacak bir son an yok.",
+      "high": "Birkaç saat veya aynı gün içinde ele alınmazsa somut bir kayıp ya da kaçırılan bir son an var."
+    }
+  },
+  "common.target_of_two": {
+    "type": "choice",
+    "instructions": "Metinde iki öğe (sipariş, işlem, kart, hat vb.) geçiyor. Kullanıcının istediği işlemin hangisine uygulanacağını belirle.",
+    "criteria": {
+      "first_item": "Yalnızca metinde önce anılan öğe.",
+      "second_item": "Yalnızca metinde sonra anılan öğe.",
+      "both": "Her iki öğe.",
+      "neither": "Hiçbir öğe; kullanıcı herhangi bir işlem talep etmiyor."
+    }
+  },
+  "ecommerce.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla mağazadan ne talep ettiğini belirle.",
+    "criteria": {
+      "return_refund": "Elindeki ürünü geri gönderip ödediği tutarı geri almak istiyor.",
+      "exchange": "Elindeki ürünün yerine başka beden, renk veya model gönderilmesini istiyor.",
+      "cancel_order": "Henüz eline ulaşmamış bir alışverişin gerçekleşmemesini istiyor.",
+      "track_shipment": "Gönderinin şu an nerede olduğunu veya ne zaman ulaşacağını öğrenmek istiyor.",
+      "invoice": "Alışverişe ait resmi belgeyi talep ediyor veya belgede düzeltme istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "ecommerce.wants_return": {
+    "type": "choice",
+    "instructions": "Kullanıcının ürünü mağazaya geri yollamak isteyip istemediğini belirle.",
+    "criteria": {
+      "return": "Ürünü mağazaya geri yollamak istiyor.",
+      "no_return": "Ürünü elinde tutmak istiyor ya da geri yollama talebi yok."
+    }
+  },
+  "ecommerce.root_problem": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda çözülmesini istediği asıl sorunu belirle.",
+    "criteria": {
+      "damaged_item": "Ulaşan ürün kırık, bozuk veya kusurlu.",
+      "wrong_item": "Ulaşan ürün sipariş edilenden farklı (model, beden, renk).",
+      "missing_item": "Paketten ürünün bir kısmı veya parçası çıkmadı.",
+      "late_delivery": "Gönderi söz verilen tarihte ulaşmadı.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  },
+  "banking.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla bankadan ne talep ettiğini belirle.",
+    "criteria": {
+      "block_card": "Kartının kullanıma kapatılmasını istiyor.",
+      "dispute_transaction": "Hesabında veya kartında görünen bir harcamanın incelenip geri alınmasını istiyor.",
+      "limit_change": "Kartının veya hesabının harcama sınırının değiştirilmesini istiyor.",
+      "statement": "Hesap hareketlerini gösteren bir döküm veya belge istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "banking.wants_dispute": {
+    "type": "choice",
+    "instructions": "Kullanıcının bir harcama için itiraz süreci başlatılmasını isteyip istemediğini belirle.",
+    "criteria": {
+      "dispute": "Bir harcamanın incelenip geri alınmasını istiyor.",
+      "no_dispute": "Böyle bir inceleme veya geri alma istemiyor."
+    }
+  },
+  "banking.root_problem": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda çözülmesini istediği asıl sorunu belirle.",
+    "criteria": {
+      "unauthorized_transaction": "Hesabında kendisinin yapmadığı bir harcama var.",
+      "card_declined": "Kartı ödeme sırasında kabul edilmiyor.",
+      "duplicate_charge": "Aynı alışveriş için birden fazla kez para alınmış.",
+      "unexpected_fee": "Beklemediği bir komisyon, aidat veya masraf yansıtılmış.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  },
+  "subscription.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla abonelik hizmetinden ne talep ettiğini belirle.",
+    "criteria": {
+      "cancel": "Üyeliğin kalıcı olarak sona ermesini istiyor.",
+      "pause": "Üyeliğin belirli bir süre durdurulup sonra kaldığı yerden devam etmesini istiyor.",
+      "change_plan": "Aynı hizmette farklı bir paket veya kademeye geçmek istiyor.",
+      "refund": "Daha önce tahsil edilmiş bir tutarın kendisine geri ödenmesini istiyor.",
+      "update_payment": "Tahsilatın yapılacağı kart veya ödeme bilgisinin değişmesini istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "subscription.keeps_service": {
+    "type": "choice",
+    "instructions": "Mesaja göre kullanıcının hizmetle ilişkisini sürdürmek isteyip istemediğini belirle.",
+    "criteria": {
+      "keep": "Bir şekilde (aynı, farklı veya durdurulmuş bir paketle) müşteri olarak kalmak istiyor.",
+      "leave": "Hizmetle ilişkisini tamamen bitirmek istiyor."
+    }
+  },
+  "subscription.root_problem": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda çözülmesini istediği asıl sorunu belirle.",
+    "criteria": {
+      "unexpected_renewal": "Haberi olmadan dönem yenilenmiş veya deneme süresi ücretliye dönmüş.",
+      "price_increase": "Hizmetin bedeli önceki döneme göre artırılmış.",
+      "access_issue": "Ödeme yapılmış olmasına rağmen içeriğe veya hesaba ulaşılamıyor.",
+      "no_longer_needed": "Hizmete artık ihtiyacı kalmamış veya yeterince kullanmıyor.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  },
+  "telecom.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla operatörden ne talep ettiğini belirle.",
+    "criteria": {
+      "fix_service": "Bozulan veya yetersiz çalışan bir hizmetin düzeltilmesini istiyor.",
+      "plan_change": "Kullandığı tarifenin veya paketin değişmesini istiyor.",
+      "bill_correction": "Faturadaki bir kalemin düzeltilmesini veya silinmesini istiyor.",
+      "port_out": "Numarasını koruyarak başka bir şirkete geçmek istiyor.",
+      "close_line": "Hattın veya abonelik sözleşmesinin tamamen kapatılmasını istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "telecom.wants_technician": {
+    "type": "choice",
+    "instructions": "Kullanıcının adresine teknik bir ekibin gelmesini isteyip istemediğini belirle.",
+    "criteria": {
+      "visit": "Adresine bir teknik personelin gelmesini istiyor.",
+      "no_visit": "Yerinde bir ziyaret istemiyor ya da böyle bir talep yok."
+    }
+  },
+  "telecom.issue_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda çözülmesini istediği asıl sorunu belirle.",
+    "criteria": {
+      "no_signal": "Cep telefonunda şebeke yok veya aramalar kuruluyor ama kesiliyor.",
+      "slow_internet": "Veri bağlantısı var ama hızı beklenenin çok altında.",
+      "roaming_charge": "Yurt dışı kullanımından doğan bir ücret yansımış.",
+      "extra_service_charge": "Kendisinin açtırmadığı bir ek hizmet veya abonelik için ücret alınmış.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  },
+  "shipping.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla kargo firmasından ne talep ettiğini belirle.",
+    "criteria": {
+      "track": "Gönderinin şu anki yerini veya ne zaman ulaşacağını öğrenmek istiyor.",
+      "reschedule": "Teslimatın başka bir gün veya saatte yapılmasını istiyor.",
+      "redirect": "Teslimatın başka bir adrese veya şubeye yapılmasını istiyor.",
+      "claim": "Zarar gören veya kaybolan bir gönderi için tazmin istiyor.",
+      "pickup": "Göndereceği bir paketi almak üzere birinin gelmesini istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "shipping.delivery_status": {
+    "type": "choice",
+    "instructions": "Kullanıcının anlattıklarına göre gönderinin şu anki durumunu belirle.",
+    "criteria": {
+      "delivered": "Gönderi alıcının eline geçmiş.",
+      "in_transit": "Gönderi henüz yolda veya bir aktarma noktasında, teslim denenmemiş.",
+      "attempt_failed": "Teslim için adrese gidilmiş ama gönderi teslim edilememiş.",
+      "lost": "Gönderinin nerede olduğu bilinmiyor; firmada da iz yok."
+    }
+  },
+  "shipping.wants_compensation": {
+    "type": "choice",
+    "instructions": "Kullanıcının bir zarar için firmadan maddi karşılık isteyip istemediğini belirle.",
+    "criteria": {
+      "compensation": "Uğradığı zarar için para veya bedel talep ediyor.",
+      "no_compensation": "Maddi bir karşılık talep etmiyor."
+    }
+  },
+  "health.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla sağlık kuruluşundan ne talep ettiğini belirle.",
+    "criteria": {
+      "book": "Yeni bir muayene veya işlem için gün ve saat almak istiyor.",
+      "cancel": "Alınmış bir randevunun yerine başkası konmadan düşürülmesini istiyor.",
+      "reschedule": "Alınmış bir randevunun başka bir gün veya saate kaydırılmasını istiyor.",
+      "results": "Yapılmış bir tahlil veya görüntülemenin çıktısını öğrenmek ya da almak istiyor.",
+      "prescription": "İlaç için reçete yazılmasını veya süresi dolanın uzatılmasını istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "health.patient": {
+    "type": "choice",
+    "instructions": "Mesajdaki talebin kimin için yapıldığını belirle.",
+    "criteria": {
+      "self": "Mesajı yazan kişinin kendisi.",
+      "child": "Mesajı yazan kişinin oğlu veya kızı.",
+      "elder_relative": "Mesajı yazan kişinin annesi, babası, dedesi veya ninesi gibi bir büyüğü.",
+      "other_person": "Yukarıdakilerin dışında biri (eş, kardeş, arkadaş, komşu vb.)."
+    }
+  },
+  "public_services.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla kamu kurumundan ne talep ettiğini belirle.",
+    "criteria": {
+      "document": "Kurumdan resmi bir evrak almak istiyor.",
+      "complaint": "Bir kamu hizmetindeki aksaklığın giderilmesini istiyor.",
+      "appointment": "Kurumda işlem yaptırmak için gün ve saat almak istiyor.",
+      "payment": "Vergi, harç, ceza gibi bir borcun ödenmesi veya yapılandırılmasıyla ilgili işlem istiyor.",
+      "application_status": "Daha önce yaptığı bir başvurunun hangi aşamada olduğunu öğrenmek istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "public_services.complaint_topic": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda giderilmesini istediği aksaklığın konusunu belirle.",
+    "criteria": {
+      "waste": "Çöp toplama veya çevre temizliği.",
+      "road": "Yol, kaldırım veya sokak aydınlatması.",
+      "water": "Şebeke suyu, kanalizasyon veya su baskını.",
+      "noise": "Rahatsız edici ses veya gürültü.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  },
+  "travel.request_type": {
+    "type": "choice",
+    "instructions": "Kullanıcının bu mesajla havayolu veya seyahat şirketinden ne talep ettiğini belirle.",
+    "criteria": {
+      "change_booking": "Mevcut rezervasyonun tarihini, saatini veya yolcu bilgisini değiştirmek istiyor.",
+      "cancel_booking": "Rezervasyonun tümüyle kaldırılmasını istiyor.",
+      "baggage": "Kaybolan, hasar gören veya geciken bavulu için işlem istiyor.",
+      "add_service": "Rezervasyonuna koltuk seçimi, ek kilo, yemek gibi bir ekleme istiyor.",
+      "flight_info": "Uçuşun saati, kapısı veya gecikme durumu hakkında bilgi istiyor.",
+      "none": "Yukarıdakilerin hiçbiri; başka bir konu veya somut bir talep yok."
+    }
+  },
+  "travel.disruption": {
+    "type": "choice",
+    "instructions": "Kullanıcının şu anda çözülmesini istediği asıl aksaklığı belirle.",
+    "criteria": {
+      "delay": "Uçuş planlanan saatten geç kalkmış veya geç kalkacak.",
+      "airline_cancelled": "Uçuş şirket tarafından tümüyle kaldırılmış.",
+      "missed_connection": "Önceki ayak yüzünden bağlantılı uçuş kaçırılmış.",
+      "baggage_problem": "Bavul ulaşmamış, gecikmiş veya zarar görmüş.",
+      "other": "Yukarıdakilerin hiçbiri."
+    }
+  }
+}

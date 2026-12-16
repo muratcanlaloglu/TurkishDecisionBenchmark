@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.venv/
+.gradio/
+results/partial/
+models/
+dataset/*/hidden.jsonl
+
+.cache/
+.env.*
+!.env.example

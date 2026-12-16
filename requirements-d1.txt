@@ -1,0 +1,5 @@
+-r requirements.txt
+transformers>=5.15
+torch
+torchvision
+numpy
