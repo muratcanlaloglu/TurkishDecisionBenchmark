@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use TurkishDecisionBenchmark, please cite this repository."
 title: TurkishDecisionBenchmark
-version: "0.2"
+version: "0.3"
 authors:
   - name: muratcanlaloglu
     website: https://github.com/muratcanlaloglu

@@ -6,7 +6,7 @@ and remove any credentials or private information before submitting.
 
 For a case correction, include the case ID, the proposed Turkish wording and
 the reason for the expected label. Use synthetic messages. Edit the source
-module under `scripts/v02_cases/` and follow the [dataset workflow](README.md#dataset-workflow).
+for new pairs in `scripts/build_v03.py` and follow the [dataset workflow](README.md#dataset-workflow).
 Keep dataset changes separate from model submissions because they change the
 hashes used to compare runs.
 

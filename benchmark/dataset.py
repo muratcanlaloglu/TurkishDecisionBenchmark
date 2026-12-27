@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 BENCHMARK_NAME = "TurkishDecisionBenchmark"
-BENCHMARK_VERSION = "0.2"
+BENCHMARK_VERSION = "0.3"
 
 ROOT = Path(__file__).resolve().parent.parent
 DATASET_DIR = ROOT / "dataset"
@@ -11,6 +11,10 @@ RESULTS_DIR = ROOT / "results"
 
 # Per version: task file and one JSONL per split. "hidden" is git-ignored.
 VERSIONS = {
+    "0.3": {
+        "tasks": DATASET_DIR / "v0.2" / "tasks.json",
+        "splits": {"public": DATASET_DIR / "v0.3" / "public.jsonl"},
+    },
     "0.2": {
         "tasks": DATASET_DIR / "v0.2" / "tasks.json",
         "splits": {

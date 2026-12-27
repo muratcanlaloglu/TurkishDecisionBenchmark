@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from benchmark.dataset import VERSIONS, load_cases, load_tasks, version_paths  # noqa: E402
+from benchmark.dataset import BENCHMARK_VERSION, VERSIONS, load_cases, load_tasks, version_paths  # noqa: E402
 
 COLUMNS = ["no", "id", "soru", "secenekler", "metin", "etiket", "dogal_degil", "not"]
 UNSURE = "?"
@@ -150,7 +150,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("export", "compare"):
         p = sub.add_parser(name)
-        p.add_argument("--version", default="0.2", choices=sorted(VERSIONS))
+        p.add_argument("--version", default=BENCHMARK_VERSION, choices=sorted(VERSIONS))
         p.add_argument("--annotator", required=name == "export", help="sheet name, e.g. your first name")
         if name == "export":
             p.add_argument("--seed", type=int, default=13)

@@ -8,6 +8,8 @@ try:
 except ImportError:
     spaces = None
 
+from benchmark.extension import validate_records
+from benchmark.metrics import evaluate
 from benchmark.dataset import (
     BENCHMARK_NAME,
     BENCHMARK_VERSION,
@@ -63,6 +65,7 @@ def version_info(version):
         "tasks_sha256": sha256_file(tasks),
         "scored": sum(1 for c in cases if c.get("scored", True)),
         "total": len(cases),
+        "cases": cases,
         "domains": len({c["domain"] for c in cases if c.get("domain")}),
         "results": results_dir(version),
     }
@@ -98,6 +101,14 @@ def rejection_reason(data, info):
         return "filtered / partial run"
     if data.get("report", {}).get("scored_total") != info["scored"]:
         return f"expected {info['scored']} scored cases"
+    records = data.get("results", [])
+    cases = info["cases"]
+    if not filters.get("include_unscored", True):
+        cases = [c for c in cases if c["scored"]]
+    try:
+        validate_records(cases, records)
+    except (ValueError, TypeError, AttributeError) as exc:
+        return str(exc)
     return None
 
 
@@ -120,6 +131,10 @@ def load_result_files(info):
         model = data.get("model", "unknown")
         if provider == "baseline":
             continue
+        report = evaluate(data["results"])
+        extra = [r for r in data["results"] if r["id"].startswith("ext_")]
+        if extra:
+            report["extension_correct"] = evaluate(extra)["correct"]
         accepted.append({
             "file": path.name,
             "label": run_label(provider, model),
@@ -127,7 +142,7 @@ def load_result_files(info):
             "model": model,
             "interface": (data.get("adapter") or {}).get("protocol") or "",
             "created_at": data.get("created_at_utc", ""),
-            "report": data.get("report", {}),
+            "report": report,
             "results": data.get("results", []),
         })
 
@@ -175,6 +190,8 @@ def make_leaderboard(records):
         })
 
     board = pd.DataFrame(rows, columns=LEADERBOARD_COLUMNS)
+    if records and "extension_correct" in records[0]["report"]:
+        board.insert(5, "New correct / 46", [item["report"]["extension_correct"] for item in records])
     if board["Group consistency %"].isna().all():
         board = board.drop(columns="Group consistency %")
     return board
@@ -264,6 +281,12 @@ def make_summary(state):
 def make_methodology(info):
     v = info["version"]
     return f"""
+### Comparing versions
+v0.3 adds 23 contrast pairs to the 354 scored items in v0.2. The 42 ambiguous
+controls remain unscored. The new column shows correct answers on the 46 additions.
+Extended runs reuse the same model ID and adapter settings from v0.2. Hosted model
+weights may change between runs. The archive ranks v0.2 independently.
+
 ### Headline metrics
 - **Accuracy** over all {info['scored']} scored cases. Unanswered cases and invalid labels count as incorrect.
 - **Group consistency**: share of contrast groups (minimal edits of one message that flip the answer) where every variant is correct. Ranking tie-breaker after accuracy.
@@ -284,8 +307,8 @@ is an unfiltered run, and covers all {info['scored']} scored cases.
 ```bash
 cp .env.example .env   # fill in API keys
 python runner.py --list-presets
-python runner.py --preset kev-4b --version {v}
-python scripts/run_all.py -- --version {v}   # every preset with an available key
+python runner.py --preset kev-4b --extend-v02  # reuse v0.2 if v0.3 is missing
+python runner.py --provider openrouter --model MODEL_ID --version {v}  # full run for a new model
 ```
 Then commit the generated `{display_path(info['results'])}/*.json`.
 """
@@ -370,6 +393,13 @@ Reported Speech • Numbers & Dates • Distractors • Coreference • Noisy Tu
             "Ranking: higher **Accuracy** → higher **Group consistency** → lower "
             "**High-conf error %** → higher **Mean gold p**."
         )
+
+    with gr.Tab("📚 v0.2 Archive"):
+        gr.Markdown("### v0.2 · 354 scored cases · 42 unscored controls\n"
+                    "Historical results include models that may no longer be available.")
+        archive, _ = load_result_files(version_info("0.2"))
+        gr.Dataframe(value=make_leaderboard(sorted(archive, key=rank_key)), interactive=False,
+                     label="Archived leaderboard · v0.2")
 
     with gr.Tab("🧩 Category Breakdown"):
         category_table = gr.Dataframe(

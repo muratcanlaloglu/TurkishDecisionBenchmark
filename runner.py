@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from benchmark.adapters import ADAPTERS, AdapterError, InvalidPrediction
+from benchmark.extension import prepare, resume
 from benchmark.models import PRESETS, load_dotenv
 from benchmark.dataset import (
     BENCHMARK_NAME,
@@ -151,6 +152,8 @@ def main():
     parser.add_argument("--model", default=None)
     parser.add_argument("--api-key", default=None, help="Prefer the provider env variable.")
     parser.add_argument("--version", default=BENCHMARK_VERSION, choices=sorted(VERSIONS))
+    parser.add_argument("--extend-v02", action="store_true",
+                        help="Reuse a matching v0.2 public run and request only the 46 new cases.")
     parser.add_argument("--split", default="public", help="public / hidden (v0.2+)")
     parser.add_argument("--dataset", default=None, help="Override the version's split file.")
     parser.add_argument("--tasks", default=None, help="Override the version's tasks file.")
@@ -190,6 +193,11 @@ def main():
         args.provider, preset_model = PRESETS[args.preset]
         args.model = args.model or preset_model
 
+    if args.extend_v02:
+        if (args.version != "0.3" or args.split != "public" or args.scored_only or args.retry_errors or args.dataset
+                or args.tasks or args.category or args.difficulty or args.limit is not None or args.output):
+            parser.error("--extend-v02 requires an unfiltered v0.3 public run with default paths")
+
     load_dotenv()
 
     try:
@@ -222,7 +230,8 @@ def main():
         if prior.get("dataset_sha256") != sha256_file(args.dataset) \
                 or prior.get("tasks_sha256") != sha256_file(args.tasks):
             raise SystemExit("Sonuç dosyası farklı bir dataset veya tasks dosyasına ait.")
-        failed = {r["id"] for r in prior["results"] if r.get("error")}
+        start = prior.get("extension", {}).get("reused", 0)
+        failed = {r["id"] for r in prior["results"][start:] if r.get("error")}
         if not failed:
             raise SystemExit("Yeniden denenecek hatalı case yok.")
         cases = [c for c in cases if c["id"] in failed]
@@ -230,12 +239,40 @@ def main():
 
     adapter = make_adapter(args)
 
+    previous = []
+    provenance = None
+    checkpoint = None
+    if args.extend_v02:
+        target = default_output(args, adapter.model)
+        if target.exists():
+            raise SystemExit(f"Result already exists: {target}")
+        source = results_dir("0.2") / target.name
+        if not source.exists():
+            raise SystemExit(f"No matching result: {source}")
+        try:
+            previous, provenance = prepare(source, adapter, cases)
+            cases = cases[len(previous):]
+            checkpoint = (results_dir("0.3") / "partial" / sha256_file(args.dataset)
+                          / (provenance["source_sha256"] + ".jsonl"))
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+            completed = resume(checkpoint, cases)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+        previous.extend(completed)
+        cases = cases[len(completed):]
+        print(f"Reusing {len(previous)} records")
+    if prior:
+        if (prior["provider"], prior["model"], prior["adapter"]) != (
+                adapter.provider, adapter.model, adapter.config()):
+            raise SystemExit("Retry requires the same model and adapter")
+        provenance = prior.get("extension")
+
     print(f"Provider: {adapter.provider}")
     print(f"Model   : {adapter.model}")
     print(f"Cases   : {len(cases)}")
     print("-" * 110)
 
-    results = []
+    results = previous
     for i, case in enumerate(cases, 1):
         if args.delay and i > 1:
             time.sleep(args.delay)
@@ -243,6 +280,11 @@ def main():
             adapter, case, tasks[case["task_id"]], include_state=args.split != "hidden"
         )
         print_record(i, record)
+        if checkpoint:
+            if record.get("error_type") in {"api_error", "exception"}:
+                raise SystemExit("Extension paused. Repeat --extend-v02 to resume.")
+            with checkpoint.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
         results.append(record)
 
     if prior:
@@ -280,7 +322,13 @@ def main():
         "results": results,
     }
 
-    output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if prior:
+        payload["filters"] = prior["filters"]
+    if provenance:
+        payload["extension"] = provenance
+    temporary = output.with_suffix(output.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    temporary.replace(output)
     print(f"\nSaved: {display_path(output)}")
 
     if report["api_errors"]:
