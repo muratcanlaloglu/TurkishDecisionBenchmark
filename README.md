@@ -12,16 +12,19 @@ short_description: Turkish typed-decision / classification model leaderboard
 
 # TurkishDecisionBenchmark
 
+**396 Total Cases · 354 Scored · 42 Ambiguous · 8 Domains**
+
 [![Hugging Face Space](https://img.shields.io/badge/🤗%20Hugging%20Face-Live%20leaderboard-FFD21E)](https://huggingface.co/spaces/muratcanlaloglu/TurkishDecisionBenchmark) [![Dataset](https://img.shields.io/badge/v0.2-396%20cases-3953a4)](dataset/v0.2/public.jsonl)
 
 **TurkishDecisionBenchmark (TDB)** is a benchmark for typed decision /
 classification models on difficult Turkish language understanding. Each case is
-a Turkish customer message, a typed `choice` question with described options, and
-one gold option.
+a Turkish customer message paired with a typed `choice` question. Scored cases
+have one gold answer. Ambiguous controls allow multiple valid answers and are
+excluded from headline accuracy.
 
 ## Leaderboard snapshot
 
-Top five of 55 runs on the v0.2 public split. [Explore all models and errors](https://huggingface.co/spaces/muratcanlaloglu/TurkishDecisionBenchmark).
+Top five of 51 models on the v0.2 public split. Four baseline runs are excluded from the leaderboard. [Explore all models and errors](https://huggingface.co/spaces/muratcanlaloglu/TurkishDecisionBenchmark).
 
 | Rank | Model | Accuracy | Group consistency |
 | ---: | :--- | ---: | ---: |

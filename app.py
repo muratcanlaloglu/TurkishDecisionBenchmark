@@ -239,9 +239,10 @@ def make_error_table(records, label):
 
 def make_summary(state):
     info, records = state["info"], state["records"]
-    domains = f" · {info['domains']} domains" if info["domains"] else ""
     lines = [
-        f"**{BENCHMARK_NAME} v{info['version']}** · {info['scored']} scored cases{domains} · "
+        f"### {info['total']} Total Cases · {info['scored']} Scored · "
+        f"{info['total'] - info['scored']} Ambiguous · {info['domains']} Domains",
+        f"**{BENCHMARK_NAME} v{info['version']}** · "
         f"dataset `{(info['dataset_sha256'] or 'missing')[:12]}` · "
         f"tasks `{info['tasks_sha256'][:12]}`",
     ]
