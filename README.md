@@ -21,7 +21,7 @@ one gold option.
 
 ## Leaderboard snapshot
 
-Top five of 50 runs on the v0.2 public split. [Explore all models and errors](https://huggingface.co/spaces/muratcanlaloglu/TurkishDecisionBenchmark).
+Top five of 55 runs on the v0.2 public split. [Explore all models and errors](https://huggingface.co/spaces/muratcanlaloglu/TurkishDecisionBenchmark).
 
 | Rank | Model | Accuracy | Group consistency |
 | ---: | :--- | ---: | ---: |
@@ -163,6 +163,11 @@ cp .env.example .env
 | `d1.3` | openrouter | `liquid/d1.3` | decisions |
 | `drex-max-v2` | openrouter | `nace-ai/drex-max-v2` | decisions |
 | `nemotron-decision-8b` | openrouter | `nvidia/nemotron-3.5-decision-8b` | decisions |
+| `celeris-1.1` | openrouter | `celeris/celeris-1.1-decision` | decisions |
+| `sage2` | openrouter | `levanto/sage2` | decisions |
+| `guardian-1-decider` | openrouter | `perplexity/guardian-1-decider` | decisions |
+| `subq-snap-1.3` | openrouter | `subquadratic/subq-snap-1.3` | decisions |
+| `jev-1.16` | openrouter | `typesafe/jev-1.16` | decisions |
 | `laya-multilingual` | laya | `convaiinnovations/laya-multilingual` | local |
 | `julia-1` | julia | `SupersonicLabs/Julia-1` | local |
 | `d1-omni-600m` | d1 | `LiquidAI/d1-omni-600M` | local (no API) |
